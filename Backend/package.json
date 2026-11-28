@@ -1,0 +1,27 @@
+{
+  "name": "nexora-backend",
+  "version": "1.0.0",
+  "description": "NEXORA Smart Campus - REST API, automation engine and simulator",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "db:setup": "node scripts/db-setup.js",
+    "simulate:backfill": "node scripts/backfill.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  }
+}
