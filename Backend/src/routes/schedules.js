@@ -31,12 +31,16 @@ const DAYS = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 7 };
 r.post('/import', requireRole('admin'), async (req, res) => {
   const text = typeof req.body === 'string' ? req.body : '';
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  if (lines[0] && /room/i.test(lines[0])) lines.shift();
+  // The first line is a header only if it really looks like one (a bare "room-04,..." data row must NOT be dropped).
+  const isHeader = (l) => { const c = l.split(',').map((x) => x.trim()); return /^room[_ ]?id$/i.test(c[0]) || (DAYS[String(c[1]).slice(0, 3).toLowerCase()] === undefined && Number.isNaN(Number(c[1]))); };
+  if (lines[0] && isHeader(lines[0])) lines.shift();
   const byRoom = new Map(); const errors = [];
   lines.forEach((line, i) => {
-    const [room_id, wd, start_time, end_time, ...rest] = line.split(',').map((x) => x.trim());
+    const parts = line.split(',');
+    const [room_id, wd, start_time, end_time] = parts.slice(0, 4).map((x) => x.trim());
+    const course = parts.slice(4).join(',').trim();          // keep commas (and spaces) inside the course name
     const weekday = DAYS[String(wd).slice(0, 3).toLowerCase()] ?? Number(wd);
-    const p = slot.safeParse({ room_id, weekday, start_time, end_time, course: rest.join(',') });
+    const p = slot.safeParse({ room_id, weekday, start_time, end_time, course });
     if (!p.success) { errors.push({ line: i + 1, error: 'invalid_row' }); return; }
     const { room_id: id, ...lecture } = p.data;
     (byRoom.get(id) ?? byRoom.set(id, []).get(id)).push(lecture);

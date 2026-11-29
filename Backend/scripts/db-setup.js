@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { pool } from '../src/db.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const candidates = [process.env.DB_DIR, path.resolve(here, '../../03_Database'), path.resolve(here, '../../02_Database')].filter(Boolean);
+const candidates = [process.env.DB_DIR, path.resolve(here, '../db'), path.resolve(here, '../../03_Database'), path.resolve(here, '../../02_Database')].filter(Boolean);
 const dir = candidates.find((d) => fs.existsSync(path.join(d, 'schema.sql')));
 if (!dir) { console.error('schema.sql not found. Set DB_DIR to the folder that contains schema.sql and seed.sql'); process.exit(1); }
 const reset = process.argv.includes('--reset');
