@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply text-slate-800 antialiased;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(180deg, #f3f8f6 0%, #eaf3f0 100%);
+  background-attachment: fixed;
+}
+html[dir='rtl'] body { font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif; }
+.recharts-wrapper { direction: ltr; }
+.glass { background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #b7d3c9; border-radius: 8px; }
+@media print { body { background: #fff; } }
+
+/* ---------- dark mode (toggled from the moon switch in the header) ---------- */
+html.dark body { background: linear-gradient(180deg, #06201a 0%, #041812 100%); color: #d6e8e1; }
+html.dark .bg-white { background-color: #0c2d25 !important; }
+html.dark .bg-white\/90, html.dark .glass { background-color: rgba(12, 45, 37, .85) !important; }
+html.dark .bg-slate-50, html.dark .bg-slate-50\/60 { background-color: #0a261f !important; }
+html.dark .bg-slate-100 { background-color: #123a30 !important; }
+html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300, html.dark .divide-slate-100 > * { border-color: #174438 !important; }
+html.dark .text-navy-900, html.dark .text-navy-800, html.dark .text-slate-800, html.dark .text-slate-700 { color: #e6f4ef !important; }
+html.dark .text-slate-600, html.dark .text-slate-500 { color: #9bbdb1 !important; }
+html.dark .text-slate-400 { color: #6f9689 !important; }
+html.dark .hover\:bg-slate-50:hover { background-color: #123a30 !important; }
+html.dark input, html.dark select, html.dark textarea { background-color: #0a261f !important; color: #e6f4ef !important; }
+html.dark .recharts-cartesian-grid line { stroke: #174438; }
+html.dark .recharts-text { fill: #9bbdb1; }
