@@ -1,84 +1,16 @@
 
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  Users,
-  Sun,
-  Thermometer,
-  DoorOpen,
-  Cpu,
-  Cloud,
-  LayoutDashboard,
-  Zap,
-  Wallet,
-  Leaf,
-  Languages,
-  ShieldCheck,
-  Gauge
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-import { useData, useQuery } from '../lib/data.jsx';
+import { useData } from '../lib/data.jsx';
 import { useT } from '../lib/i18n.jsx';
 import { homeFor } from '../components/Layout.jsx';
-import { num } from '../lib/format.js';
-
-const Section = ({ id, title, sub, children, tint }) => (
-  <section
-    id={id}
-    className="relative isolate overflow-hidden"
-    // style={{
-    //   backgroundImage: "linear-gradient(180deg, rgba(247,251,250,0.94), rgba(247,251,250,0.91)), url('/images/Smart Campus at Sunrise.png')",
-    //   backgroundSize: 'cover',
-    //   backgroundPosition: 'center',
-    //   backgroundAttachment: 'fixed'
-    // }}
-    style={{
-  backgroundImage: "linear-gradient(180deg, rgba(247,251,250,0.45), rgba(247,251,250,0.40)), url('/images/Smart Campus at Sunrise.png')",
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  backgroundAttachment: 'fixed'
-}}
-  >
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/35 via-transparent to-[#D9F1EA]/35" />
-    <div className="pointer-events-none absolute -left-28 top-0 h-72 w-72 rounded-full bg-[#32D6BD]/15 blur-[100px]" />
-    <div className="pointer-events-none absolute -right-28 bottom-0 h-80 w-80 rounded-full bg-[#087C6B]/10 blur-[110px]" />
-
-    <div className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <div className="mb-12 text-center">
-        <span className="mx-auto mb-4 block h-1 w-14 rounded-full bg-gradient-to-r from-[#087C6B] to-[#32D6BD]" />
-        <h2 className="text-3xl font-extrabold tracking-tight text-[#062D29] sm:text-4xl">
-          {title}
-        </h2>
-
-        {sub && (
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
-            {sub}
-          </p>
-        )}
-      </div>
-
-      <div>{children}</div>
-    </div>
-  </section>
-);
 
 export default function Landing() {
   const { t, lang, setLang } = useT();
-
-  const { api, setMode, enterDemo, user } = useData();
-
+  const { setMode, enterDemo, user } = useData();
   const nav = useNavigate();
 
-  // Original backend connection - unchanged
-  const stats = useQuery(
-    () => api.publicStats(),
-    [],
-    { interval: 8000 }
-  );
-
-  const s = stats.data;
-
-  // Original demo function - unchanged
   const startDemo = () => {
     setMode('demo');
     setTimeout(() => {
@@ -87,20 +19,60 @@ export default function Landing() {
     }, 0);
   };
 
-  const steps = [
-    [Cpu, 'Sense', 'PIR, light and temperature sensors read the room.'],
-    [Zap, 'Decide', 'The ESP32 switches lights, fan and door by clear rules, even offline.'],
-    [Cloud, 'Report', 'Readings and decisions are sent to the cloud every few seconds.'],
-    [LayoutDashboard, 'Optimise', 'The dashboard shows savings and the cloud adds alerts and pre-cooling.'],
-  ];
+  // =====================================================
+  // HARDWARE IMAGES
+  // CHANGE IMAGE PATHS HERE
+  // =====================================================
 
-  const feats = [
-    [Gauge, 'Live monitoring', 'Every room, every sensor, updated in seconds.'],
-    [Wallet, 'Money saved, measured', 'kWh, EGP and CO₂ from real device on-time.'],
-    [ShieldCheck, 'Edge-first reliability', 'Rules run on the device; the internet is optional.'],
-    [Users, 'Roles for everyone', 'Admin, technician and student views.'],
-    [Thermometer, 'Pre-cooling', 'Starts the fan before a lecture only when the room is hot.'],
-    [Languages, 'Arabic and English', 'Full RTL interface.'],
+  const components = [
+    {
+      name: 'Arduino Uno',
+      subtitle: 'Main Microcontroller',
+      description:
+        'The central controller that connects all sensors and manages the entire smart classroom system.',
+      image: '/images/ard.jpeg',
+      number: '01',
+    },
+    {
+      name: 'DHT11 Sensor',
+      subtitle: 'Temperature & Humidity',
+      description:
+        'Measures temperature and humidity to maintain a comfortable classroom environment.',
+      image: '/images/DHT11.jpeg',
+      number: '02',
+    },
+    {
+      name: 'PIR Sensor',
+      subtitle: 'Motion Detection',
+      description:
+        'Detects human movement and helps the system automatically respond to classroom occupancy.',
+      image: '/images/PIR.jpeg',
+      number: '03',
+    },
+    {
+      name: 'LDR Sensor',
+      subtitle: 'Light Detection',
+      description:
+        'Measures surrounding light intensity to control classroom lighting efficiently.',
+      image: '/images/LDR.jpeg',
+      number: '04',
+    },
+    {
+      name: 'Relay Module',
+      subtitle: 'Smart Device Switching',
+      description:
+        'Controls electrical devices by switching them ON or OFF according to sensor readings.',
+      image: '/images/RELAY.jpeg',
+      number: '05',
+    },
+    {
+      name: 'Fan',
+      subtitle: 'Automatic Cooling',
+      description:
+        'Provides automatic ventilation and cooling through relay-based device control.',
+      image: '/images/FAN.jpeg',
+      number: '06',
+    },
   ];
 
   return (
@@ -111,8 +83,8 @@ export default function Landing() {
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-3 text-white">
+
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#087C6B] text-2xl font-black shadow-lg">
               N
             </span>
@@ -121,13 +93,14 @@ export default function Landing() {
               <span className="block text-lg font-bold tracking-wide">
                 NEXORA
               </span>
+
               <span className="block text-xs text-white/75">
                 Smart Campus
               </span>
             </span>
+
           </Link>
 
-          {/* Navigation */}
           <nav className="hidden items-center gap-8 text-sm font-medium text-white md:flex">
 
             <a
@@ -138,7 +111,7 @@ export default function Landing() {
             </a>
 
             <a
-              href="#problem"
+              href="#about"
               className="transition hover:text-[#20C9A5]"
             >
               {t('About')}
@@ -167,7 +140,6 @@ export default function Landing() {
 
           </nav>
 
-          {/* Language + Sign In */}
           <div className="flex items-center gap-3">
 
             <button
@@ -186,6 +158,7 @@ export default function Landing() {
             </Link>
 
           </div>
+
         </div>
       </header>
 
@@ -195,16 +168,14 @@ export default function Landing() {
       <section
         className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#062D29] bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/building.webp.png')"
+          backgroundImage: "url('/images/building.webp.png')",
         }}
       >
 
-        {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-36">
 
           <div className="max-w-2xl">
 
-            {/* Small Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#062D29]/40 px-4 py-2 text-xs font-medium tracking-wide text-white backdrop-blur-sm">
 
               <span className="h-2.5 w-2.5 rounded-full bg-[#20C9A5]" />
@@ -213,7 +184,6 @@ export default function Landing() {
 
             </div>
 
-            {/* Main Title */}
             <h1 className="text-5xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl md:text-7xl">
 
               NEXORA
@@ -224,15 +194,11 @@ export default function Landing() {
 
             </h1>
 
-            {/* Description */}
             <p className="mt-5 max-w-lg text-base leading-7 text-white/85 sm:text-lg">
-
               An intelligent campus management system
               for a smarter, more sustainable university.
-
             </p>
 
-            {/* Buttons */}
             <div className="mt-8 flex flex-wrap gap-4">
 
               <a
@@ -240,7 +206,6 @@ export default function Landing() {
                 className="inline-flex items-center gap-3 rounded-full bg-[#087C6B] px-7 py-4 text-sm font-bold text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-[#099780]"
               >
                 {t('Explore Features')}
-
                 <ArrowRight size={18} />
               </a>
 
@@ -248,6 +213,7 @@ export default function Landing() {
                 onClick={startDemo}
                 className="inline-flex items-center gap-3 rounded-full border border-white/50 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
               >
+
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[#062D29]">
                   ▶
                 </span>
@@ -259,213 +225,327 @@ export default function Landing() {
             </div>
 
           </div>
+
         </div>
       </section>
 
 
-      {/* ================= PROBLEM SECTION ================= */}
+      {/* ================= ABOUT SECTION ================= */}
 
-      <Section
-        id="problem"
-        title={t('The problem')}
-        sub={t('Most classrooms keep lights and fans running whether or not anyone is inside.')}
+      <section
+        id="about"
+        className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
       >
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 xl:px-10">
 
-          {[
-            [Sun, 'Lights on in empty rooms'],
-            [Thermometer, 'Fans and cooling running all day'],
-            [DoorOpen, 'Manual control that nobody remembers']
-          ].map(([Icon, text]) => (
+          {/* LEFT: TEXT */}
 
-            <div
-              key={text}
-              className="group rounded-3xl border border-white/90 bg-white/90 p-8 text-center shadow-[0_12px_35px_rgba(6,45,41,0.09)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-[#32D6BD]/60 hover:shadow-[0_20px_45px_rgba(6,45,41,0.15)]"
-            >
-              <span className="mx-auto grid h-[68px] w-[68px] place-items-center rounded-2xl border border-[#BFE9DE] bg-gradient-to-br from-[#E8F8F3] to-[#CDEFE5] text-[#066B5C] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_18px_rgba(8,124,107,0.12)] transition-all duration-300 group-hover:scale-105 group-hover:bg-gradient-to-br group-hover:from-[#087C6B] group-hover:to-[#10A88E] group-hover:text-white">
-                <Icon size={30} strokeWidth={2.2} />
+          <div className="relative z-10">
+
+            <span className="mb-4 block text-sm font-bold uppercase tracking-[0.22em] text-[#087C6B]">
+              About NEXORA
+            </span>
+
+            <h2 className="text-4xl font-extrabold leading-[1.2] tracking-tight text-[#062D29] sm:text-[42px] lg:text-[46px]">
+
+              NEXORA —
+
+              <span className="mt-1 block bg-gradient-to-r from-[#087C6B] to-[#20B99C] bg-clip-text text-transparent">
+                {t('The Next Era of Intelligent Spaces.')}
               </span>
 
-              <p className="mt-5 text-base font-semibold leading-6 text-[#062D29]">
-                {t(text)}
-              </p>
+            </h2>
 
-            </div>
+            <p className="mt-6 max-w-xl text-sm leading-8 text-slate-600 sm:text-[15px]">
+              {t(
+                'NEXORA is an AI-powered Smart Campus Management System designed to transform traditional spaces into intelligent, connected, and energy-efficient environments.'
+              )}
+            </p>
 
-          ))}
+            <p className="mt-4 max-w-xl text-sm leading-8 text-slate-600 sm:text-[15px]">
+              {t(
+                'By integrating smart sensors, real-time monitoring, automated device control, and energy analytics, NEXORA creates a smarter way to manage campus spaces — making them more responsive, efficient, and sustainable.'
+              )}
+            </p>
 
-        </div>
-      </Section>
-
-
-      {/* ================= HOW IT WORKS ================= */}
-
-      <Section
-        id="how"
-        tint
-        title={t('How it works')}
-      >
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-          {steps.map(([Icon, title, text], i) => (
-
-            <div
-              key={title}
-              className="group relative rounded-3xl border border-white/90 bg-white/90 p-7 pt-9 shadow-[0_12px_35px_rgba(6,45,41,0.08)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(6,45,41,0.14)]"
-            >
-
-              <span className="absolute -top-3 start-6 grid h-8 min-w-8 place-items-center rounded-full border-2 border-white bg-[#062D29] px-2 text-xs font-bold text-white shadow-md">
-                {i + 1}
-              </span>
-
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#BFE9DE] bg-gradient-to-br from-[#E8F8F3] to-[#CDEFE5] text-[#066B5C] shadow-[0_7px_18px_rgba(8,124,107,0.10)] transition-all duration-300 group-hover:from-[#087C6B] group-hover:to-[#10A88E] group-hover:text-white">
-                <Icon size={27} strokeWidth={2.2} />
-              </span>
-
-              <h3 className="mt-5 text-lg font-bold text-[#062D29]">
-                {t(title)}
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                {t(text)}
-              </p>
-
-            </div>
-
-          ))}
-
-        </div>
-      </Section>
-
-
-      {/* ================= IMPACT SECTION ================= */}
-
-      <Section
-        id="impact"
-        title={t('Impact so far')}
-        sub={t('Numbers come from the running system (30 days). Rooms flagged as simulated are estimates.')}
-      >
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-          {[
-            [Zap, num(s?.kwh_saved, 0), 'kWh', 'Energy saved'],
-            [Wallet, num(s?.egp_saved, 0), 'EGP', 'Money saved'],
-            [Leaf, num(s?.co2_kg, 0), 'kg', 'CO₂ avoided'],
-            [Gauge, num(s?.saving_pct, 0), '%', 'Reduction']
-          ].map(([Icon, v, u, l]) => (
-
-            <div
-              key={l}
-              className="group relative isolate overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#052D29] via-[#075B50] to-[#087C6B] p-7 text-white shadow-[0_16px_38px_rgba(6,45,41,0.22)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_48px_rgba(6,45,41,0.30)]"
+            <button
+              onClick={startDemo}
+              className="
+                mt-8
+                inline-flex
+                w-full
+                max-w-md
+                items-center
+                justify-between
+                rounded-full
+                bg-gradient-to-r
+                from-[#062D29]
+                to-[#087C6B]
+                px-7
+                py-3.5
+                text-sm
+                font-bold
+                text-white
+                shadow-[0_10px_30px_rgba(8,124,107,0.28)]
+                transition-all
+                duration-300
+                hover:-translate-y-1
+                hover:shadow-[0_14px_38px_rgba(8,124,107,0.4)]
+              "
             >
 
-              <div className="pointer-events-none absolute -right-9 -top-10 -z-10 h-36 w-36 rounded-full bg-[#32D6BD]/15 blur-3xl transition group-hover:bg-[#32D6BD]/25" />
-              <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/20 bg-white/10 text-[#B9F5E7] shadow-inner">
-                <Icon size={25} strokeWidth={2.2} />
+              {t('NEXORA — Where Spaces Become Intelligent.')}
+
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-white/40">
+                <ArrowRight size={18} />
               </span>
 
-              <p className="mt-6 text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl">
-                {v}
+            </button>
 
-                <span className="ms-1 text-base font-medium text-[#D9F1EA]">
-                  {u}
-                </span>
-              </p>
+          </div>
 
-              <p className="mt-1 text-sm font-medium text-[#D9F1EA]">
-                {t(l)}
-              </p>
 
-            </div>
+          {/* RIGHT: LARGE IMAGE */}
 
-          ))}
+          <div className="relative flex items-center justify-center lg:-mr-8">
+
+            {/* Green Glow */}
+
+            <div
+              className="
+                pointer-events-none
+                absolute
+                inset-x-[10%]
+                top-[25%]
+                bottom-[-5%]
+                translate-y-10
+                rounded-full
+                bg-[#087C6B]/25
+                blur-[100px]
+              "
+            />
+
+            <img
+              src="/images/about.png"
+              alt="NEXORA Smart Classroom - Intelligent Campus System"
+              className="
+                relative
+                z-10
+                h-auto
+                w-full
+                max-w-none
+                rounded-[30px]
+                border
+                border-[#087C6B]/10
+                object-contain
+                shadow-[0_22px_50px_rgba(8,124,107,0.32),0_8px_22px_rgba(8,124,107,0.16)]
+                transition-all
+                duration-500
+                hover:-translate-y-2
+                hover:shadow-[0_32px_65px_rgba(8,124,107,0.40)]
+                lg:w-[115%]
+                lg:max-w-[780px]
+              "
+            />
+
+          </div>
 
         </div>
-      </Section>
+      </section>
 
 
-      {/* ================= FEATURES SECTION ================= */}
+      {/* ================= HARDWARE COMPONENTS ================= */}
 
-      <Section
+      <section
         id="features"
-        tint
-        title={t('Built for a real campus')}
+        className="relative overflow-hidden bg-white py-24 sm:py-28"
       >
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Background Green Glow */}
 
-          {feats.map(([Icon, title, text]) => (
+        <div className="pointer-events-none absolute -left-40 top-40 h-96 w-96 rounded-full bg-[#087C6B]/[0.06] blur-[110px]" />
 
-            <div
-              key={title}
-              className="group flex gap-4 rounded-3xl border border-white/90 bg-white/90 p-6 shadow-[0_10px_30px_rgba(6,45,41,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#32D6BD]/60 hover:shadow-[0_18px_38px_rgba(6,45,41,0.12)]"
-            >
+        <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-[#20B99C]/[0.07] blur-[110px]" />
 
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#BFE9DE] bg-gradient-to-br from-[#E8F8F3] to-[#CDEFE5] text-[#066B5C] shadow-[0_6px_16px_rgba(8,124,107,0.10)] transition-all duration-300 group-hover:from-[#087C6B] group-hover:to-[#10A88E] group-hover:text-white">
 
-                <Icon size={25} strokeWidth={2.2} />
+        <div className="relative mx-auto max-w-[1400px] px-6 xl:px-12">
 
+          {/* SECTION HEADING */}
+
+          <div className="mx-auto mb-20 max-w-3xl text-center">
+
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#087C6B]">
+              Inside The System
+            </span>
+
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-[#062D29] sm:text-5xl lg:text-6xl">
+
+              NEXORA
+
+              <span className="mt-2 block bg-gradient-to-r from-[#087C6B] to-[#20B99C] bg-clip-text text-transparent">
+                Hardware Components
               </span>
 
-              <div>
+            </h2>
 
-                <h3 className="text-base font-bold text-[#062D29]">
-                  {t(title)}
-                </h3>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+              Meet the intelligent hardware powering NEXORA.
+              Every component plays an essential role in creating
+              a smarter and more connected environment.
+            </p>
 
-                <p className="mt-1 text-sm leading-6 text-slate-600">
-                  {t(text)}
-                </p>
+            <div className="mx-auto mt-7 h-1 w-24 rounded-full bg-[#0A9C84]" />
+
+          </div>
+
+
+          {/* COMPONENTS GRID */}
+
+          <div className="grid grid-cols-1 gap-x-12 gap-y-24 lg:grid-cols-2">
+
+            {components.map((component) => (
+
+              <div
+                key={component.number}
+                className="
+                  group
+                  relative
+                  flex
+                  flex-col
+                  items-center
+                  gap-7
+                  sm:flex-row
+                  sm:gap-5
+                "
+              >
+
+                {/* ================= IMAGE ================= */}
+
+                <div className="relative w-full shrink-0 sm:w-[48%]">
+
+                  {/* Green Shadow Under Image */}
+
+                  <div
+                    className="
+                      pointer-events-none
+                      absolute
+                      -bottom-5
+                      left-[10%]
+                      h-12
+                      w-[80%]
+                      rounded-[50%]
+                      bg-[#087C6B]/30
+                      blur-2xl
+                      transition-all
+                      duration-500
+                      group-hover:bg-[#087C6B]/45
+                      group-hover:blur-3xl
+                    "
+                  />
+
+                  {/* ORIGINAL IMAGE - NO BOX */}
+
+                  <img
+                    src={component.image}
+                    alt={component.name}
+                    loading="lazy"
+                    className="
+                      relative
+                      z-10
+                      aspect-square
+                      w-full
+                      object-contain
+                      drop-shadow-[0_12px_15px_rgba(8,124,107,0.16)]
+                      transition-transform
+                      duration-500
+                      group-hover:scale-105
+                    "
+                  />
+
+                </div>
+
+
+                {/* ================= ARROW ================= */}
+
+                <div className="relative z-10 flex shrink-0 items-center justify-center">
+
+                  <ArrowRight
+                    size={38}
+                    strokeWidth={1.8}
+                    className="
+                      text-[#0A9C84]
+                      transition-all
+                      duration-500
+                      group-hover:translate-x-2
+                    "
+                  />
+
+                </div>
+
+
+                {/* ================= DESCRIPTION ================= */}
+
+                <div className="relative z-10 flex-1">
+
+                  <span className="text-xs font-bold tracking-[0.2em] text-[#0A9C84]">
+                    COMPONENT / {component.number}
+                  </span>
+
+                  <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#062D29] transition-colors group-hover:text-[#087C6B] sm:text-[27px]">
+                    {component.name}
+                  </h3>
+
+                  <p className="mt-2 text-sm font-semibold text-[#087C6B]">
+                    {component.subtitle}
+                  </p>
+
+                  <p className="mt-4 text-[14px] leading-7 text-slate-600">
+                    {component.description}
+                  </p>
+
+                  {/* Accent Line */}
+
+                  <div
+                    className="
+                      mt-5
+                      h-[3px]
+                      w-12
+                      rounded-full
+                      bg-gradient-to-r
+                      from-[#087C6B]
+                      to-[#20B99C]
+                      transition-all
+                      duration-500
+                      group-hover:w-24
+                    "
+                  />
+
+                </div>
 
               </div>
 
-            </div>
+            ))}
 
-          ))}
-
-        </div>
-      </Section>
+          </div>
 
 
-      {/* ================= SDG SECTION ================= */}
+          {/* BOTTOM STATEMENT */}
 
-      <Section
-        id="sdg"
-        title={t('Aligned with the UN SDGs')}
-      >
+          <div className="mt-24 text-center">
 
-        <div className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-3">
+            <h3 className="text-2xl font-extrabold text-[#062D29]">
+              Six Components. One Intelligent System.
+            </h3>
 
-          {[
-            ['7', 'Affordable and clean energy', 'bg-amber-400'],
-            ['11', 'Sustainable cities and communities', 'bg-orange-500'],
-            ['13', 'Climate action', 'bg-emerald-600']
-          ].map(([n, l, c]) => (
+            <p className="mt-3 text-sm text-slate-500">
+              Powered by technology. Designed for smarter spaces.
+            </p>
 
-            <div
-              key={n}
-              className="group flex items-center gap-4 rounded-3xl border border-[#E0F0EB] bg-white/90 p-5 shadow-[0_10px_28px_rgba(6,45,41,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-
-              <span
-                className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-xl font-black text-white shadow-lg transition-transform duration-300 group-hover:scale-105 ${c}`}
-              >
-                {n}
-              </span>
-
-              <span className="text-sm font-medium text-[#062D29]">
-                {t(l)}
-              </span>
-
-            </div>
-
-          ))}
+          </div>
 
         </div>
-      </Section>
+      </section>
 
 
       {/* ================= FOOTER ================= */}
@@ -474,7 +554,7 @@ export default function Landing() {
         id="contact"
         className="bg-[#062D29] py-8 text-center text-sm text-[#D9F1EA]"
       >
-        NEXORA · Nahda University – Beni Suef · Faculty of Computer Science
+        NEXORA © 2026 · Intelligent Technology. Smarter Spaces. Better Futures.
       </footer>
 
     </div>

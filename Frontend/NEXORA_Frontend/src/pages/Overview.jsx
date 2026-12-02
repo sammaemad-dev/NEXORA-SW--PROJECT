@@ -42,7 +42,7 @@ function Hero({ name }) {
       </div>
       <div className="relative px-6 py-8 sm:px-9 sm:py-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">{t('Campus overview')}</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-navy-900 sm:text-4xl">{t('Welcome back, {name}!', { name })} <span aria-hidden="true">👋</span></h1>
+        <h1 className="mt-2 text-3xl font-extrabold text-navy-900 sm:text-4xl">{t('Welcome back, {name}!', { name })} </h1>
         <p className="mt-2 text-lg font-medium text-navy-800">{t('Smarter Campus.')} <span className="text-teal-600">{t('A Greener')}</span> {t('Tomorrow.')}</p>
         <p className="mt-1 max-w-md text-sm text-slate-500">{t('Live status of every room, updated continuously.')}</p>
         <button onClick={go} className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-navy-900/25 transition hover:bg-navy-700">
